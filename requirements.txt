@@ -2,3 +2,4 @@ Flask
 pandas
 xgboost
 gunicorn
+scikit-learn
