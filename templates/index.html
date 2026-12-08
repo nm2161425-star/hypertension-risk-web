@@ -1,1 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d548f">
+  <title>Hypertension Risk Prediction System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">+</div>
+      <button id="languageButton" class="language-button" type="button">العربية</button>
+    </header>
 
+    <section class="hero">
+      <p class="eyebrow" data-en="EARLY SCREENING TOOL" data-ar="أداة للفحص المبكر">EARLY SCREENING TOOL</p>
+      <h1 data-en="Hypertension Risk Prediction System" data-ar="نظام التنبؤ بخطر ارتفاع ضغط الدم">Hypertension Risk Prediction System</h1>
+      <p class="intro" data-en="Enter the information below to estimate your hypertension risk." data-ar="أدخل المعلومات التالية لتقدير مستوى خطر ارتفاع ضغط الدم.">Enter the information below to estimate your hypertension risk.</p>
+    </section>
+
+    <form id="riskForm" novalidate>
+      <section class="panel">
+        <h2 data-en="Personal Information" data-ar="المعلومات الشخصية">Personal Information</h2>
+        <div class="fields personal-fields">
+          <label class="field">
+            <span data-en="Age" data-ar="العمر">Age</span>
+            <input id="age" type="number" min="1" max="120" value="" placeholder="e.g. 45" required>
+          </label>
+          <label class="field">
+            <span data-en="Weight (kg)" data-ar="الوزن (كجم)">Weight (kg)</span>
+            <input id="weight" type="number" min="1" max="400" step="0.1" value="" placeholder="kg" required>
+          </label>
+          <label class="field">
+            <span data-en="Height (cm)" data-ar="الطول (سم)">Height (cm)</span>
+            <input id="height" type="number" min="50" max="250" step="0.1" value="" placeholder="cm" required>
+          </label>
+          <label class="field">
+            <span data-en="BMI" data-ar="مؤشر كتلة الجسم">BMI</span>
+            <input id="bmi" type="number" readonly placeholder="Calculated automatically">
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 data-en="Lifestyle Factors" data-ar="عوامل نمط الحياة">Lifestyle Factors</h2>
+        <div class="fields">
+          <label class="field">
+            <span data-en="Smoking Status" data-ar="حالة التدخين">Smoking Status</span>
+            <select id="smoking"><option value="1">Smoker</option><option value="0">Non-Smoker</option></select>
+          </label>
+          <label class="field">
+            <span data-en="Family History" data-ar="التاريخ العائلي">Family History</span>
+            <select id="family"><option value="1">YES</option><option value="0">NO</option></select>
+          </label>
+          <label class="field">
+            <span data-en="Stress Score" data-ar="مستوى التوتر">Stress Score</span>
+            <input id="stress" type="number" min="1" max="5" step="1" value="1" required>
+          </label>
+          <label class="field">
+            <span data-en="Salt Intake" data-ar="استهلاك الملح">Salt Intake</span>
+            <select id="salt"><option data-en="Low" data-ar="منخفض" value="Low">Low</option><option data-en="Moderate" data-ar="متوسط" value="Moderate">Moderate</option><option data-en="High" data-ar="مرتفع" value="High" selected>High</option></select>
+          </label>
+        </div>
+        <p class="hint" data-en="Rate your stress level from 1 (Very Low) to 5 (Very High)." data-ar="قيّم مستوى التوتر من 1 (منخفض جداً) إلى 5 (مرتفع جداً).">Rate your stress level from 1 (Very Low) to 5 (Very High).</p>
+      </section>
+
+      <button id="predictButton" class="predict-button" type="submit"><span data-en="PREDICT RISK" data-ar="توقّع مستوى الخطورة">PREDICT RISK</span><span class="button-arrow" aria-hidden="true">→</span></button>
+      <p id="errorMessage" class="error" role="alert"></p>
+    </form>
+
+    <section class="panel result-panel" aria-live="polite">
+      <h2 data-en="Prediction Result" data-ar="نتيجة التنبؤ">Prediction Result</h2>
+      <div class="result-grid">
+        <div class="result-item"><span data-en="Risk Classification" data-ar="مستوى الخطورة">Risk Classification</span><strong id="riskResult">—</strong></div>
+        <div class="result-item"><span data-en="Risk Probability" data-ar="احتمالية الخطورة">Risk Probability</span><strong id="probabilityResult">—</strong></div>
+      </div>
+      <p class="disclaimer" data-en="This tool provides an estimated risk for early screening and is not a medical diagnosis." data-ar="تقدم هذه الأداة تقديراً للمخاطر بهدف الفحص المبكر، ولا تُعد تشخيصاً طبياً.">This tool provides an estimated risk for early screening and is not a medical diagnosis.</p>
+    </section>
+    <footer>Hypertension Risk Prediction System</footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
